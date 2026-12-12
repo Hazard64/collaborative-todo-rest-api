@@ -1,0 +1,43 @@
+@baseUrl = http://localhost:3000
+@taskId = replace-with-task-id
+
+### Create a task
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Prepare project plan",
+  "description": "Agree on milestones with the team",
+  "dueDate": "2027-01-15T12:00:00.000Z"
+}
+
+### List all tasks
+GET {{baseUrl}}/api/tasks
+
+### List completed tasks only
+GET {{baseUrl}}/api/tasks?completed=true
+
+### Get one task
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### Replace a task (title required)
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Updated project plan",
+  "description": "Updated milestones",
+  "isCompleted": false,
+  "dueDate": "2027-01-20T12:00:00.000Z"
+}
+
+### Partially update a task
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "isCompleted": true
+}
+
+### Delete a task
+DELETE {{baseUrl}}/api/tasks/{{taskId}}

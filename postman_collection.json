@@ -1,0 +1,57 @@
+{
+  "info": {
+    "_postman_id": "8f818bc8-661d-4aa7-b02d-0720818d0c01",
+    "name": "Collaborative To-Do API",
+    "description": "Requests for the collaborative To-Do List REST API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "taskId", "value": "replace-with-task-id" }
+  ],
+  "item": [
+    {
+      "name": "Create task",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Prepare project plan\",\n  \"description\": \"Agree on milestones with the team\",\n  \"dueDate\": \"2027-01-15T12:00:00.000Z\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    },
+    {
+      "name": "List tasks",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/tasks" }
+    },
+    {
+      "name": "Get task",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/tasks/{{taskId}}" }
+    },
+    {
+      "name": "Update task (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Updated project plan\",\n  \"description\": \"Updated milestones\",\n  \"isCompleted\": false\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      }
+    },
+    {
+      "name": "Update task (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"isCompleted\": true\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      }
+    },
+    {
+      "name": "Delete task",
+      "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/tasks/{{taskId}}" }
+    },
+    {
+      "name": "List completed tasks",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/tasks?completed=true" }
+    }
+  ]
+}
